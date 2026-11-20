@@ -18,7 +18,7 @@ import { mkdtempSync, rmSync, existsSync, readdirSync, writeFileSync, readFileSy
 import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { DatabaseSync } from "node:sqlite";
+import Database from "better-sqlite3";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createFadeStore, type FadeStore } from "../src/fade/store.js";
@@ -50,7 +50,7 @@ function makeRunInput(runId: string, idempotencyKey?: string) {
 interface AuditRow { fromState: string | null; toState: string; actor: string; reason: string }
 
 function auditRows(dbPath: string, runId: string): AuditRow[] {
-  const db = new DatabaseSync(dbPath);
+  const db = new Database(dbPath);
   try {
     return (db.prepare(
       "SELECT from_state, to_state, actor, reason FROM fade_run_transitions WHERE run_id = ? ORDER BY seq",
@@ -63,7 +63,7 @@ function auditRows(dbPath: string, runId: string): AuditRow[] {
 }
 
 function runRow(dbPath: string, runId: string): { state: string; checkpoint: string | null } {
-  const db = new DatabaseSync(dbPath);
+  const db = new Database(dbPath);
   try {
     const row = db.prepare("SELECT state, checkpoint FROM fade_runs WHERE run_id = ?").get(runId) as
       | { state: string; checkpoint: string | null } | undefined;
@@ -184,7 +184,7 @@ describe("fade driver (in-process)", () => {
     assert.equal(row.state, "FINALIZING");
 
     // rejection ledger: exactly one row, gate name as S4 fixed
-    const db = new DatabaseSync(dbPath);
+    const db = new Database(dbPath);
     const rejections = (db.prepare(
       "SELECT gate, reason FROM fade_gate_rejections WHERE run_id = ?",
     ).all("drv-guard-1") as unknown as Array<{ gate: string; reason: string }>);

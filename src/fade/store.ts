@@ -9,7 +9,7 @@
 //     durable truth) — removes the mtime-guard cache-invalidation family;
 //   - no <dbPath>.json mirror backup: the sqlite WAL file itself is the
 //     recovery source for the S2 boot sweep.
-import { DatabaseSync } from "node:sqlite";
+import Database from "better-sqlite3";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { assertTransition, isTerminal } from "./state-machine.js";
@@ -209,7 +209,7 @@ function rowToGateRejection(row: FadeGateRejectionRow): FadeGateRejectionRecord 
 }
 
 export interface FadeStore {
-  db: DatabaseSync;
+  db: Database.Database;
   /** §8.1 L431 register, dedupe, anchor the run identity: same idempotency
    * key returns the existing run (created=false) instead of erroring. */
   createRun(input: FadeRunInput): { created: boolean; run: FadeRunRecord };
@@ -264,7 +264,7 @@ export interface FadeWatchAuditRecord {
 
 export function createFadeStore(dbPath: string): FadeStore {
   mkdirSync(dirname(dbPath), { recursive: true });
-  const db = new DatabaseSync(dbPath);
+  const db = new Database(dbPath);
   db.exec("PRAGMA journal_mode = WAL;");
   db.exec("PRAGMA foreign_keys = ON;");
   db.exec(CREATE_RUNS_SQL);

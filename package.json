@@ -26,12 +26,14 @@
     "@tricompany/agent-core": "file:../TriCompany/packages/agent-core",
     "@tricompany/orchestration-kit": "file:../TriOrchKit",
     "@trimetaverse/tricode": "file:../TriCode",
+    "better-sqlite3": "^11.10.0",
     "croner": "^10.0.1",
     "pg": "^8.13.1",
     "trimodel": "file:../TriModel",
     "yaml": "^2.7.0"
   },
   "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^24.3.0",
     "@types/pg": "^8.15.5",
     "@types/supertest": "^7.2.1",

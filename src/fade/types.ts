@@ -4,7 +4,7 @@
 //   §8.3 L466-481 (unified state machine vocabulary + shared contract)
 //   §8.5 L494    (unique writer four keys)
 // Frozen per FADE-011 dispatch brief 2026-11-04T01:45:21+0800 (fade011-s1-state-machine/brief.md).
-import type { DatabaseSync } from "node:sqlite";
+import type Database from "better-sqlite3";
 
 /** §8.3 L469-478 vocabulary, in chain order (9 segments then 4 terminals). */
 export const RUN_STATES = [
@@ -130,4 +130,4 @@ export interface FadeTransitionRecord {
 
 /** Convenience for callers that already hold a database handle (e.g. the daemon
  * boot sweep opening both stores on one dataDir). */
-export type FadeDatabase = DatabaseSync;
+export type FadeDatabase = Database.Database;
