@@ -7,7 +7,8 @@
 // 7 天 stale 宽限保留——「拉取失败不阻塞本域面运行」R-HY 问7 口径）。
 // 存储文件 keys.json → config-cache.json（legacy keys.json 读取兼容，
 // 首次成功 pull 后自然落新文件）。LG-058 P1 (2026-09-29) 泛化移植 TriMMC：
-// face=mmc、日志前缀 [trimc:keys]、兜底常量 deepseek-v4-pro 与
+// face=mmc、日志前缀 [trimc:keys]、兜底常量 deepseek-flash（CEO 948 统一定谳·
+// WO-D7-CARRYOVER-P2 兜底族谱勘正·原 deepseek-v4-pro）与
 // config-sync/default-model.ts DEFAULT_MODEL_FALLBACK 同值（不 import 防环——
 // §4.3 层级合并 default-model.ts 反向 import 本件）；legacy keys.json 路径在
 // 本仓历史上无源，保留纯为四仓镜像最小差分（读侧永远 null 兜底）。
@@ -380,7 +381,7 @@ async function fetchConfigFromCardApi(apiUrl: string, apiToken?: string): Promis
       ok: true,
       keys: keysFromPullEntries(json.entries ?? {}),
       // 兜底常量与 config-sync/default-model.ts DEFAULT_MODEL_FALLBACK 同值（不 import 防环，见文件头注）
-      defaultModel: json.default_model ?? 'deepseek-v4-pro',
+      defaultModel: json.default_model ?? 'deepseek-flash',
       strategy: json.strategy ?? null,
       refreshIntervalS: json.refresh_interval_s ?? KEY_REFRESH_INTERVAL_S_DEFAULT,
     };
