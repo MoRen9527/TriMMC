@@ -149,7 +149,12 @@ describe('notify broadcast（LG-052 一稿多投）', () => {
     assert.ok(TARGET_SEAT_ROSTER.bod && TARGET_SEAT_ROSTER.coo, '治理短名保留');
     assert.ok(TARGET_SEAT_ROSTER['m-duty-cos'], '阶段二值席收端在册（daemon=trimmc）');
     assert.equal(TARGET_SEAT_ROSTER['m-duty-cos'].daemon, 'trimmc');
-    assert.equal(Object.keys(TARGET_SEAT_ROSTER).length, 16, '13 员工+bod/coo 治理短名+值席收端');
+    // N4 窗邻接·duty 值班位全谱（2026-12-09 BOD 三派转 CTO 裁）——14 duty 席对齐 seat-wake-watcher 谱
+    for (const seat of ['m-duty-cos', 'm-duty-cfo', 'm-duty-coo', 'm-duty-cpo', 'm-duty-cto', 'm-duty-fsd', 'm-duty-ste', 'm-duty-sde', 'm-duty-pm', 'm-duty-cao', 'm-duty-cho', 'm-duty-cmo', 'm-duty-cso', 'm-duty-rdt']) {
+      assert.ok(TARGET_SEAT_ROSTER[seat], `${seat} 应在册`);
+      assert.equal(TARGET_SEAT_ROSTER[seat].daemon, 'trimmc', `${seat} daemon 应为 trimmc`);
+    }
+    assert.equal(Object.keys(TARGET_SEAT_ROSTER).length, 29, '13 员工+bod/coo 治理短名+14 duty 值班位');
   });
 
   it('白名单扩面：治理链三席入列+m-duty-cos 保留', () => {

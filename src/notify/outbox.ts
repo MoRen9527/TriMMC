@@ -59,6 +59,25 @@ export const TARGET_SEAT_ROSTER: Record<string, { daemon: string }> = {
   // LG-052 阶段二：sg 值席收端（跨面定向；daemon=trimmc 即本仓 sg daemon——
   // 值席消费面 duty-consumer 同进程拉取；本地 TriMLC puller 名册外自动跳过不抢）
   'm-duty-cos': { daemon: 'trimmc' },
+  // ── N4 窗邻接·duty 值班位全谱（2026-12-09 BOD 三派转 CTO 裁·roster 补全裁决卷）：
+  // m-duty-<seat>=既有 14 persona 的值班实例寻址（非 persona 设立·不触 CHO 设岗流程），
+  // 谱=seat-wake-watcher 16 键先行实证形（BOD 直派 m-duty-sde 曾被 unknown_target_seat 拒）。
+  // daemon 全=trimmc（值席收端 duty-consumer 同 m-duty-cos 形）；源席白名单不动
+  // （LG-052 阶段二先例：只扩目标通道能力·内容面治理口径不在本单·值席回信仍走 m-duty-cos 汇录形）。
+  // OS 侧治理面正身=TriCompany roster.jsonl（RR-01·CHO 单写红线）——instances 对账归 CC4 对账窗并轨。
+  'm-duty-cao': { daemon: 'trimmc' },
+  'm-duty-cfo': { daemon: 'trimmc' },
+  'm-duty-cho': { daemon: 'trimmc' },
+  'm-duty-cmo': { daemon: 'trimmc' },
+  'm-duty-coo': { daemon: 'trimmc' },
+  'm-duty-cpo': { daemon: 'trimmc' },
+  'm-duty-cso': { daemon: 'trimmc' },
+  'm-duty-cto': { daemon: 'trimmc' },
+  'm-duty-fsd': { daemon: 'trimmc' },
+  'm-duty-pm': { daemon: 'trimmc' },
+  'm-duty-rdt': { daemon: 'trimmc' },
+  'm-duty-sde': { daemon: 'trimmc' },
+  'm-duty-ste': { daemon: 'trimmc' },
 };
 /** 源席白名单（LG-036 MVP=m-duty-cos；LG-052 扩治理链三席 bod/m-cos/m-coo——
  *  本单只扩通道能力，内容面治理口径不在本单）。 */
