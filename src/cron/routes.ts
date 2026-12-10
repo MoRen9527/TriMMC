@@ -8,6 +8,7 @@
 
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { CronJobCreate, CronJobPatch } from '@tricompany/agent-core';
+import { cronCommandHttpAllowed } from './allowlist-gate.js';   // CA-02 M 面命令白名单门（N4a·精确等值 fail-closed·403 拒形）
 import { validateCronExpression } from '@tricompany/agent-core';
 import type { CronService } from './service.js';
 
@@ -94,6 +95,11 @@ export function createCronRouteHandler(service: CronService): CronRouteHandler {
         sendJson(res, 400, { ok: false, error: 'invalid_json' });
         return true;
       }
+      // CA-02 M 面命令白名单门（N4a·对齐 CA-01 正形：精确等值 fail-closed·403 拒形·门先于 validate）
+      if (!cronCommandHttpAllowed(body.command)) {
+        sendJson(res, 403, { ok: false, error: 'command_not_allowed' });
+        return true;
+      }
       const invalid = validateCreateInput(body);
       if (invalid) {
         sendJson(res, 400, { ok: false, error: 'bad_request', message: invalid });
@@ -116,6 +122,11 @@ export function createCronRouteHandler(service: CronService): CronRouteHandler {
       const body = (await readJsonBody(req)) as CronJobPatch | undefined;
       if (body === undefined) {
         sendJson(res, 400, { ok: false, error: 'invalid_json' });
+        return true;
+      }
+      // CA-02 门（PATCH 同族：body.command 载荷面·无 command 的 patch 不受影响·403 拒形）
+      if (!cronCommandHttpAllowed(body.command)) {
+        sendJson(res, 403, { ok: false, error: 'command_not_allowed' });
         return true;
       }
       const job = await service.updateJob(decodeURIComponent(jobMatch[1]), body);
