@@ -322,7 +322,7 @@ export function createTriMMCApp(env: TriMMCEnv) {
             chunks.push(chunk);
           }
           const raw = Buffer.concat(chunks).toString('utf-8');
-          let body: { message?: string };
+          let body: { message?: string; timeoutMs?: unknown };
           try {
             body = JSON.parse(raw);
           } catch {
@@ -357,7 +357,14 @@ export function createTriMMCApp(env: TriMMCEnv) {
           const task = taskController.createTask(body.message, 'normal');
           taskController.updateTaskStatus(task.taskId, 'running');
 
-          const bridge = await sendMessage(session.sessionId, body.message, bridgeOptions);
+          const rawTimeout = body.timeoutMs;
+          const perCallTimeout = typeof rawTimeout === 'number' && Number.isFinite(rawTimeout)
+            ? Math.min(Math.max(rawTimeout, 30000), 600000)
+            : bridgeOptions.messageTimeoutMs;
+          const bridge = await sendMessage(session.sessionId, body.message, {
+            ...bridgeOptions,
+            messageTimeoutMs: perCallTimeout,
+          });
           if (bridge.ok) {
             const done = taskController.completeTask(task.taskId, bridge.reply ?? '');
             res.writeHead(200, { 'content-type': 'application/json' });
