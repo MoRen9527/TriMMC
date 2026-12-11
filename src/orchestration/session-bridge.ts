@@ -35,7 +35,10 @@ function buildArgs(
   opts: SessionBridgeOptions & typeof DEFAULT_OPTIONS,
 ): { bin: string; args: string[] } {
   const claudeBin = (opts.claudeBin ?? opts.bin ?? 'claude') as string;
-  if (opts.runAsUser) {
+  const uid = typeof process.getuid === 'function' ? process.getuid() : -1;
+  const currentUser = process.env.USER || '';
+  const needRunuser = !!opts.runAsUser && uid === 0 && currentUser !== opts.runAsUser;
+  if (needRunuser) {
     return {
       bin: 'runuser',
       args: ['-u', opts.runAsUser, '--', claudeBin, ...cmdArgs],
